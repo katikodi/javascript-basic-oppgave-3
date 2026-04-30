@@ -94,17 +94,17 @@ for (let i = 0; i < people.length; i++) {
     const person = people[i];                                               // lager shortcut til individuelle objekter i array
     if (person.name === "Otto") {continue};                                 // skipper Otto for resten av loop-oppgavene
     countedPeople ++;                                                       // teller personer for å regne gjennomsnitt senere
-    const randomCity = cities[Math.floor(Math.random() * cities.length)];   // variabel med tilfeldige byer fra city array
-    person.city = randomCity;                                               // legger det til i objektet
+    const randomCity = cities[Math.floor(Math.random() * cities.length)];   // variabel med tilfeldig [index] fra city array
+    person.city = randomCity;                                               // legger det til i objektet som nytt key/value pair
     const personTitle = person.male ? "Mr." : "Ms.";                        // variabel med tittel basert på kjønn
-    person.title = personTitle;                                             // legger det til i objektet
+    person.title = personTitle;                                             // legger det til i objektet som nytt key/value pair
     person.age = person.age + 2;                                            // legger til 2 på alderene
     person.hobbies.unshift("coding");                                       // legger til coding i starten av hobby array
-    combinedAge += person.age;                                              // legger til hver alder i variabelen combinedAge
+    combinedAge += person.age;                                              // legger til age value i variabelen combinedAge
 }
 let averageAge = combinedAge / countedPeople;                       // beregner gjennomsnitt utenom Otto
 console.log(people);                                                // sjekker innhold i objektene
-console.log(countedPeople);                                         // sjekker at Otto ikke er med i gjennomsnittsberegningen
+console.log(countedPeople);                                         // sjekker at Otto ikke er med i beregningen
 console.log(averageAge.toFixed(1));                                 // viser gjennomsnitt rundet til 1 desimal
 
 
@@ -128,7 +128,16 @@ diceRoller(5, 20) skal returnere et array med 5 tilfeldige tall fra 1-20.
 
 ******************************************************************************/
 
-// Skriv koden for oppgave 2 her
+function diceRoller(throws, sides) {
+	const diceRolls = []
+	for (let i = 0; i < throws; i++) {								// definerer loop til tallet i første parameter (antall kast)
+		diceRolls.push(Math.floor(Math.random() * sides) + 1);		// gir tall mellom 1 og tallet i andre parameter til arrayet
+	}
+	return diceRolls;
+}
+
+console.log(diceRoller(4, 20));
+
 
 /******************************************************************************
 3.
@@ -155,7 +164,16 @@ skal returnere:
 
 ******************************************************************************/
 
-// Skriv koden for oppgave 3 her
+function textCleaner(array) {
+	const cleanText = []										// ny tom array for den fiksa teksten
+	for (string of array) {
+		cleanText.push(string.trim().toLowerCase());			// pusher modifisert tekst til array
+	}
+	return cleanText.join(" ");									// returnerer ny array som string
+}
+
+console.log(textCleaner([" tHis","iS", " NOT", "  Very   ", " messY  "]));
+
 
 /******************************************************************************
 4.
@@ -183,8 +201,21 @@ skal returnere "whao is ohe ptino tf ohis?"
 ******************************************************************************/
 
 function doubleSwap(string, charA, charB) {
-	// Skriv koden for oppgave 4 her
+	let swapped = "";							// setter opp tom variabel for ny string
+	for (char of string) {						// sjekker hvert innhold (bokstav) i originalstringen
+		if (char === charA) {
+			swapped += charB;					// legger til charB i ny string der originalen har charA
+		} else if (char === charB) {
+			swapped += charA;					// legger til charA i ny string der originalen har charB
+		} else {
+			swapped += char;					// kopierer over resten av bokstavene som normalt
+		}
+	}
+	return swapped;								// returnerer ny string
 }
+
+console.log(doubleSwap("b abnbnb is b abnger of b fruit", "a", "b"));
+
 
 /******************************************************************************
 5.
